@@ -1,0 +1,31 @@
+<h1>知りたいもの</h1>
+
+<%= link_to "戻る", root_path %>
+
+<!-- ドラッグ＆ドロップエリアを追加 -->
+<div id="drop-zone" style="border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 20px;">
+  <p>ファイルをここにドラッグ＆ドロップ</p>
+  <%= form_with url: import_store_stocks_path, multipart: true, id: "upload-form" do |f| %>
+    <%= f.file_field :file, id: "file-input" %>
+    <%= f.submit "Excelを一括取り込み", id: "submit-btn" %>
+  <% end %>
+</div>
+
+<%= form_with url: destroy_multiple_store_stocks_path, method: :delete do |f| %>
+  <ul>
+    <% @store_stocks.each do |stock| %>
+      <li>
+        <!-- チェックボックスを追加 -->
+        <%= f.check_box :stock_ids, { multiple: true }, stock.id, nil %>
+        <%= stock.name %>
+      </li>
+    <% end %>
+  </ul>
+  <%= f.submit "選択した項目を削除" %>
+<% end %>
+
+<%= form_with url: destroy_all_store_stocks_path, method: :delete, data: { turbo_confirm: "本当にすべての在庫データを削除しますか？" } do |f| %>
+  <%= f.submit "全データを削除", class: "btn-delete-all" %>
+<% end %>
+
+<%= link_to "新規登録", new_store_stock_path %>

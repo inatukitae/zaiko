@@ -1,0 +1,2 @@
+class SupplyStatus < ApplicationRecord
+end

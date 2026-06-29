@@ -1,0 +1,11 @@
+<h1>新規登録</h1>
+
+<%= form_with model: @store_stock, url: store_stocks_path, local: true do |f| %>
+  <div>
+    <%= f.label :name, "名前" %>
+    <%= f.text_field :name %>
+  </div>
+  <div>
+    <%= f.submit "登録する" %>
+  </div>
+<% end %>

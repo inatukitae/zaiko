@@ -1,0 +1,31 @@
+<% if user_signed_in? %>
+  <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+<% else %>
+  <%= link_to "ログイン", new_user_session_path %>
+<% end %>
+<h1>比較確認アプリ</h1>
+
+<%= link_to "知りたいもの", store_stocks_path %>
+
+<%= link_to "供給状況", supply_statuses_path %>
+
+<br>
+
+
+<h2>比較結果</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>名前</th>
+      <th>供給状況</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @store_stocks.each do |item| %>
+      <tr>
+        <td><%= item.name %></td>
+        <td><%= @status_map[item.name] || "データなし" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

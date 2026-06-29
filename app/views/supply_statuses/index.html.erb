@@ -1,0 +1,29 @@
+<h1>供給状況</h1>
+<%= link_to "戻る", root_path %>
+
+<p>
+  詳細については、厚生労働省のウェブサイトをご確認ください：
+  <%= link_to "医療用医薬品供給状況報告 - 厚生労働省", "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/04_00003.html", target: "_blank", rel: "noopener" %>
+</p>
+
+<!-- ドラッグ＆ドロップエリアを追加 -->
+<div id="drop-zone" style="border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 20px;">
+  <p>ファイルをここにドラッグ＆ドロップ</p>
+  <%= form_with url: import_supply_statuses_path, multipart: true, id: "upload-form" do |f| %>
+    <%= f.file_field :file, id: "file-input" %>
+    <%= f.submit "Excelを一括取り込み", id: "submit-btn" %>
+  <% end %>
+</div>
+
+<table>
+  <% @supply_statuses.each do |item| %>
+    <tr>
+      <td><%= item.name %></td>
+      <td><%= item.status %></td>
+    </tr>
+  <% end %>
+</table>
+
+<%= form_with url: destroy_all_supply_statuses_path, method: :delete, data: { turbo_confirm: "本当にすべての供給状況データを削除しますか？" } do |f| %>
+  <%= f.submit "全データを削除", class: "btn-delete-all" %>
+<% end %>
